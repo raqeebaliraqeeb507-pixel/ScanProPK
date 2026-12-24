@@ -235,7 +235,7 @@ class MainActivity : ComponentActivity() {
                 Button(enabled = !busy, onClick = {
                     val uris = pages
                     work {
-                        saveDocument(ctx, uris, name, folder, filter, cnic)
+                        saveDocument(applicationContext, uris, name, folder, filter, cnic)
                         withContext(Dispatchers.Main) { pages = emptyList() }
                     }
                 }) { Text("محفوظ / Save") }
