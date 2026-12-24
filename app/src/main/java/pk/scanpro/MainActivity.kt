@@ -135,6 +135,7 @@ class MainActivity : ComponentActivity() {
         PDFBoxResourceLoader.init(applicationContext)
         refresh()
         setContent {
+            val ctx = androidx.compose.ui.platform.LocalContext.current
             MaterialTheme(colorScheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
                 Scaffold(bottomBar = {
                     if (pages.isEmpty()) Button(
@@ -234,7 +235,7 @@ class MainActivity : ComponentActivity() {
                 Button(enabled = !busy, onClick = {
                     val uris = pages
                     work {
-                        saveDocument(this, uris, name, folder, filter, cnic)
+                        saveDocument(ctx, uris, name, folder, filter, cnic)
                         withContext(Dispatchers.Main) { pages = emptyList() }
                     }
                 }) { Text("محفوظ / Save") }
