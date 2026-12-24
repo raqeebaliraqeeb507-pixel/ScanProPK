@@ -7,6 +7,8 @@ android {
     namespace = "pk.scanpro"
     compileSdk = 35
     defaultConfig {
+        resourceConfigurations += listOf("en", "ur")
+        ndk { abiFilters += listOf("arm64-v8a") }
         applicationId = "pk.scanpro"
         minSdk = 26
         targetSdk = 35

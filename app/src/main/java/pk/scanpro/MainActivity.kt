@@ -165,8 +165,8 @@ class MainActivity : ComponentActivity() {
         var query by remember { mutableStateOf("") }
         var folder by remember { mutableStateOf("All") }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = { scan(true) }) { Text("شناختی کارڈ / CNIC") }
-            OutlinedButton(onClick = { qr() }) { Text("QR / بارکوڈ") }
+            ElevatedButton(onClick = { scan(true) }) { Text("شناختی کارڈ / CNIC") }
+            ElevatedButton(onClick = { qr() }) { Text("QR / بارکوڈ") }
         }
         OutlinedTextField(query, { query = it }, label = { Text("تلاش / Search") }, singleLine = true, modifier = Modifier.fillMaxWidth())
         Chips(listOf("All") + FOLDERS, folder) { folder = it }
@@ -239,7 +239,7 @@ class MainActivity : ComponentActivity() {
                         withContext(Dispatchers.Main) { pages = emptyList() }
                     }
                 }) { Text("محفوظ / Save") }
-                OutlinedButton(enabled = !busy, onClick = { ocr() }) { Text("OCR") }
+                ElevatedButton(enabled = !busy, onClick = { ocr() }) { Text("OCR") }
                 TextButton(onClick = { pages = emptyList() }) { Text("Cancel") }
             }
             pages.forEach { uri ->
